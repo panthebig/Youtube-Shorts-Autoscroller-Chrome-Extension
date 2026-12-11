@@ -2,8 +2,10 @@ Introducing the YouTube Shorts Auto-Scroll Extension – an open-source revoluti
 
 ## Features
 
-- **Auto-Scroll** – Automatically advances to the next Short when the current one ends. Toggle it on or off with a single tap directly on the player.
+- **Auto-Scroll** – Automatically advances to the next Short when the current one ends, while pausing automatically when Comments, Share, menus, or text inputs are open. Toggle it on or off directly on the Shorts player or in the extension popup.
 - **Playback Speed** – Watch Shorts at your own pace. Cycle through 1x, 1.25x, 1.5x, and 2x speed right from the player or the extension popup.
+- **Skip Long Shorts** – Automatically skip Shorts longer than your custom threshold (defaults to 2 minutes / 120s), configurable in the extension popup.
+- **Anti-Doomscroll** – Set a daily Shorts count or watch-time limit (presets or any custom value). Once reached, Shorts are gently locked for the rest of the day while normal YouTube videos stay completely unaffected. Skipped Shorts don't count toward your daily limit.
 
 ## Links
 

@@ -7,60 +7,55 @@
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            width: 250px;
-            padding: 10px 20px;
+            width: 276px;
+            padding: 12px 18px 16px;
+            margin: 0;
             background-color: #f0f2f5;
             color: #1c1e21;
-        }
-
-        .header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-bottom: 1px solid #dddfe2;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-        }
-
-        .header h1 {
-            font-size: 18px;
-            margin: 0;
-            font-weight: 600;
-        }
-
-        .header img {
-            width: 24px;
-            height: 24px;
         }
 
         .control-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px 0;
+            padding: 9px 0;
         }
 
         .control-row label {
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 500;
         }
 
-        /* The switch - a box around the slider */
+        .divider {
+            height: 1px;
+            background-color: #dadde1;
+            margin: 8px 0;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #65676b;
+            margin: 4px 0 2px;
+        }
+
+        /* Toggle switch */
         .switch {
             position: relative;
             display: inline-block;
-            width: 50px;
-            height: 28px;
+            width: 46px;
+            height: 25px;
+            flex-shrink: 0;
         }
 
-        /* Hide default HTML checkbox */
         .switch input {
             opacity: 0;
             width: 0;
             height: 0;
         }
 
-        /* The slider */
         .slider {
             position: absolute;
             cursor: pointer;
@@ -69,42 +64,38 @@
             right: 0;
             bottom: 0;
             background-color: #ccc;
-            -webkit-transition: .4s;
-            transition: .4s;
-            border-radius: 28px;
+            transition: 0.3s;
+            border-radius: 25px;
         }
 
         .slider:before {
             position: absolute;
             content: "";
-            height: 20px;
-            width: 20px;
-            left: 4px;
-            bottom: 4px;
+            height: 19px;
+            width: 19px;
+            left: 3px;
+            bottom: 3px;
             background-color: white;
-            -webkit-transition: .4s;
-            transition: .4s;
+            transition: 0.3s;
             border-radius: 50%;
         }
 
-        input:checked+.slider {
-            background-color: #1877f2; /* A nice blue color */
+        input:checked + .slider {
+            background-color: #1877f2;
         }
 
-        input:focus+.slider {
+        input:focus + .slider {
             box-shadow: 0 0 1px #1877f2;
         }
 
-        input:checked+.slider:before {
-            -webkit-transform: translateX(22px);
-            -ms-transform: translateX(22px);
-            transform: translateX(22px);
+        input:checked + .slider:before {
+            transform: translateX(21px);
         }
 
-        /* Speed selector */
-        .speed-select {
+        /* Select & numeric input controls */
+        .setting-select {
             padding: 4px 8px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
             border: 1px solid #ccc;
             border-radius: 6px;
@@ -114,8 +105,181 @@
             outline: none;
         }
 
-        .speed-select:focus {
+        .setting-select:focus {
             border-color: #1877f2;
+        }
+
+        .limit-input-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .limit-input {
+            width: 64px;
+            padding: 4px 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: right;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #fff;
+            color: #1c1e21;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .limit-input:focus {
+            border-color: #1877f2;
+            box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.14);
+        }
+
+        .limit-unit {
+            font-size: 12px;
+            font-weight: 500;
+            color: #65676b;
+            min-width: 38px;
+        }
+
+        .preset-row {
+            display: flex;
+            gap: 6px;
+            margin: 4px 0 2px;
+        }
+
+        .preset-btn {
+            flex: 1;
+            padding: 4px 0;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid #dadde1;
+            border-radius: 6px;
+            background-color: #f7f8fa;
+            color: #4b4f56;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .preset-btn:hover {
+            background-color: #e7f3ff;
+            border-color: #93c5fd;
+            color: #1877f2;
+        }
+
+        .preset-btn.active {
+            background-color: #e7f3ff;
+            border-color: #1877f2;
+            color: #1877f2;
+        }
+
+        .skip-long-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 0 8px 8px;
+        }
+
+        .skip-long-row.hidden {
+            display: none;
+        }
+
+        .skip-long-row label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #65676b;
+        }
+
+        .doomscroll-panel {
+            margin-top: 2px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background-color: #ffffff;
+            border: 1px solid #e4e6eb;
+        }
+
+        .doomscroll-panel.hidden {
+            display: none;
+        }
+
+        .doomscroll-panel .control-row {
+            padding: 6px 0;
+        }
+
+        .progress-wrap {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #ebedf0;
+        }
+
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #4b4f56;
+            margin-bottom: 6px;
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background-color: #e7f3ff;
+            color: #1877f2;
+        }
+
+        .status-badge.locked {
+            background-color: #ffebe9;
+            color: #d93025;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background-color: #e4e6eb;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background-color: #1877f2;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+
+        .progress-fill.warn {
+            background-color: #f59e0b;
+        }
+
+        .progress-fill.locked {
+            background-color: #d93025;
+        }
+
+        .progress-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #65676b;
+        }
+
+        .reset-btn {
+            border: none;
+            background: none;
+            color: #1877f2;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .reset-btn:hover {
+            background-color: #e7f3ff;
         }
     </style>
 </head>
@@ -131,12 +295,73 @@
 
     <div class="control-row">
         <label for="speedSelect">Speed</label>
-        <select class="speed-select" id="speedSelect">
+        <select class="setting-select" id="speedSelect">
             <option value="0">1x</option>
             <option value="1">1.25x</option>
             <option value="2">1.5x</option>
             <option value="3">2x</option>
         </select>
+    </div>
+
+    <div class="control-row">
+        <label for="skipLongToggle">Skip Long Shorts</label>
+        <label class="switch">
+            <input type="checkbox" id="skipLongToggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div id="skipLongRow" class="skip-long-row hidden">
+        <label for="skipLongMaxInput">Skip if longer than</label>
+        <div class="limit-input-group">
+            <input type="number" id="skipLongMaxInput" class="limit-input" min="1" step="any" inputmode="decimal">
+            <span class="limit-unit">sec</span>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">Anti-Doomscroll</div>
+
+    <div class="control-row">
+        <label for="doomscrollToggle">Daily Shorts Limit</label>
+        <label class="switch">
+            <input type="checkbox" id="doomscrollToggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div id="doomscrollPanel" class="doomscroll-panel hidden">
+        <div class="control-row">
+            <label for="doomscrollMode">Limit by</label>
+            <select class="setting-select" id="doomscrollMode">
+                <option value="shorts">Shorts count</option>
+                <option value="time">Watch time</option>
+            </select>
+        </div>
+
+        <div class="control-row">
+            <label for="doomscrollLimitInput">Max per day</label>
+            <div class="limit-input-group">
+                <input type="number" id="doomscrollLimitInput" class="limit-input" min="1" step="any" inputmode="decimal">
+                <span id="doomscrollLimitUnit" class="limit-unit">Shorts</span>
+            </div>
+        </div>
+
+        <div id="presetRow" class="preset-row"></div>
+
+        <div class="progress-wrap">
+            <div class="progress-header">
+                <span id="usageText">0 / 20 Shorts</span>
+                <span id="statusBadge" class="status-badge">Active</span>
+            </div>
+            <div class="progress-track">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <div class="progress-footer">
+                <span>Normal videos stay unlocked</span>
+                <button type="button" id="resetUsageBtn" class="reset-btn">Reset today</button>
+            </div>
+        </div>
     </div>
 
     <script src="popup.js"></script>

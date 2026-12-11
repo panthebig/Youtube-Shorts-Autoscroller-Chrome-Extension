@@ -1,0 +1,54 @@
+name: YouTube Shorts Canary Test
+
+on:
+  schedule:
+    # Runs every Monday at 09:00 UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'content.js'
+      - 'manifest.json'
+      - 'popup.js'
+      - 'popup.html'
+      - 'tests/**'
+      - '.github/workflows/canary.yml'
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Syntax & manifest validation
+        run: |
+          node --check content.js
+          node --check popup.js
+          node --check tests/canary.mjs
+          node -e "const m = JSON.parse(require('fs').readFileSync('manifest.json','utf8')); if (m.manifest_version !== 3) process.exit(1); console.log('Manifest valid, v' + m.version);"
+
+      - name: Install Playwright & Chromium
+        run: |
+          npm install --prefix tests --no-save --no-package-lock playwright
+          ./tests/node_modules/.bin/playwright install chromium --with-deps
+
+      - name: Run live YouTube Shorts canary test
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1280x800x24" node tests/canary.mjs
+
+      - name: Upload canary screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: canary-screenshots
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore

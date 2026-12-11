@@ -1,19 +1,15 @@
 {
   "manifest_version": 3,
   "name": "AutoScroll for YouTube Shorts™",
-  "description": "Tired of manually swiping through Shorts? This extension puts your viewing on autopilot!",
-  "version": "2.4",
+  "description": "Auto-scroll YouTube Shorts with playback speed controls, auto-skip for long Shorts, and daily Anti-Doomscroll limits.",
+  "version": "2.5",
   "permissions": [
-    "storage",
-    "scripting"
-  ],
-  "host_permissions": [
-    "*://*.youtube.com/*"
+    "storage"
   ],
   "content_scripts": [
     {
       "matches": [
-        "*://*.youtube.com/shorts/*"
+        "*://*.youtube.com/*"
       ],
       "js": [
         "content.js"
@@ -23,9 +19,6 @@
   ],
   "action": {
     "default_popup": "popup.html"
-  },
-  "background": {
-    "service_worker": "background.js"
   },
   "icons": {
     "16": "images/icon16.png",
